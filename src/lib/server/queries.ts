@@ -4,10 +4,12 @@ import { prisma } from "./prisma";
 import { seedDatabase } from "./seed-db";
 import { boutiquesAutorisees } from "./tenants";
 import {
+  mapBonCommande,
   mapBoutique,
   mapClient,
   mapDevis,
   mapFacture,
+  mapFournisseur,
   mapPaiement,
   mapParametres,
   mapProduit,
@@ -113,13 +115,26 @@ export async function chargerTout(session: SessionPayload | null) {
       clients: [],
       rappels: [],
       paiements: [],
+      fournisseurs: [],
+      bonsCommande: [],
       parametres: mapParametres(parametres),
       utilisateurs: [],
     };
   }
 
-  const [boutiques, produits, ventes, factures, devis, clients, rappels, paiements, parametresFinal] =
-    await Promise.all([
+  const [
+    boutiques,
+    produits,
+    ventes,
+    factures,
+    devis,
+    clients,
+    rappels,
+    paiements,
+    fournisseurs,
+    bonsCommande,
+    parametresFinal,
+  ] = await Promise.all([
       prisma.boutique.findMany({
         where: boutiqueIds ? { id: { in: boutiqueIds } } : {},
         orderBy: { createdAt: "asc" },
@@ -142,6 +157,12 @@ export async function chargerTout(session: SessionPayload | null) {
               ],
             }
           : {},
+        orderBy: { date: "desc" },
+      }),
+      prisma.fournisseur.findMany({ orderBy: { nom: "asc" } }),
+      prisma.bonCommande.findMany({
+        where: whereBoutique,
+        include: { lignes: true, fournisseur: true },
         orderBy: { date: "desc" },
       }),
       prisma.parametres.findUnique({ where: { id: 1 } }),
@@ -170,6 +191,8 @@ export async function chargerTout(session: SessionPayload | null) {
     clients: clients.map((c) => mapClient(c, dettes.get(c.id) ?? 0)),
     rappels: rappels.map(mapRappel),
     paiements: paiements.map(mapPaiement),
+    fournisseurs: fournisseurs.map(mapFournisseur),
+    bonsCommande: bonsCommande.map(mapBonCommande),
     parametres: mapParametres(parametresFinal),
     utilisateurs: utilisateurs.map((u) =>
       mapUtilisateur(u, u.boutiqueId ? nomsBoutiques.get(u.boutiqueId) : undefined),
@@ -193,6 +216,12 @@ export async function prochainNumeroDevis(): Promise<string> {
   const year = new Date().getFullYear();
   const n = await prisma.devis.count();
   return `D-${year}-${String(n + 1).padStart(4, "0")}`;
+}
+
+export async function prochainNumeroBonCommande(): Promise<string> {
+  const year = new Date().getFullYear();
+  const n = await prisma.bonCommande.count();
+  return `BC-${year}-${String(n + 1).padStart(4, "0")}`;
 }
 
 export function operateurDeMode(mode: string): "mtn_momo" | "orange_money" | "espece" {

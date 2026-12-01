@@ -3,6 +3,7 @@ export type StatutVente = "payee" | "credit";
 export type StatutFacture = "brouillon" | "envoyee" | "payee" | "retard";
 export type StatutDevis = "brouillon" | "envoye" | "accepte" | "refuse";
 export type StatutPaiement = "reussi" | "en_attente" | "echoue";
+export type StatutBonCommande = "brouillon" | "envoye" | "recu" | "annule";
 export type Operateur = "mtn_momo" | "orange_money" | "espece";
 export type Role = "super_admin" | "gerant" | "vendeur";
 
@@ -105,6 +106,35 @@ export interface Devis {
   statut: StatutDevis;
 }
 
+export interface Fournisseur {
+  id: string;
+  nom: string;
+  contact?: string;
+  telephone?: string;
+  email?: string;
+  adresse?: string;
+  categorie: string;
+  actif: boolean;
+  createdAt: string;
+}
+
+export interface BonCommande {
+  id: string;
+  numero: string;
+  boutiqueId: string;
+  fournisseurId: string;
+  fournisseurNom: string;
+  date: string;
+  dateLivraison?: string;
+  statut: StatutBonCommande;
+  lignes: LigneDocument[];
+  sousTotal: number;
+  tva: number;
+  total: number;
+  note?: string;
+  recuLe?: string;
+}
+
 export interface Rappel {
   id: string;
   clientId: string;
@@ -150,6 +180,8 @@ export interface AppState {
   clients: Client[];
   rappels: Rappel[];
   paiements: Paiement[];
+  fournisseurs: Fournisseur[];
+  bonsCommande: BonCommande[];
   parametres: Parametres;
   boutiqueActiveId: string;
   utilisateur: Utilisateur | null;
@@ -174,6 +206,23 @@ export type NouvelleFacture = {
   clientTel?: string;
   echeance: string;
   lignes: LigneDocument[];
+};
+
+export type NouveauFournisseur = {
+  nom: string;
+  contact?: string;
+  telephone?: string;
+  email?: string;
+  adresse?: string;
+  categorie?: string;
+};
+
+export type NouveauBonCommande = {
+  boutiqueId: string;
+  fournisseurId: string;
+  dateLivraison?: string;
+  note?: string;
+  lignes: { produitId?: string; nom?: string; prixUnitaire?: number; quantite: number }[];
 };
 
 export type NouveauDevis = {

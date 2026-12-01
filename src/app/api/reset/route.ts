@@ -23,6 +23,7 @@ export async function POST() {
       await tx.client.deleteMany();
       await tx.boutique.deleteMany();
       await tx.utilisateur.deleteMany({ where: { role: { not: "super_admin" } } });
+      await tx.moduleRecord.deleteMany();
       await tx.parametres.deleteMany();
     }, { timeout: 20000, maxWait: 10000 });
 

@@ -4,6 +4,9 @@ import { SESSION_COOKIE, verifySession } from "@/lib/session";
 const ROUTES_VENDEUR = [
   "/ventes",
   "/stock",
+  "/modules",
+  "/apps",
+  "/api/apps",
   "/api/ventes",
   "/api/produits",
   "/api/clients",

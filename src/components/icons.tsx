@@ -27,7 +27,24 @@ export type IconName =
   | "cash"
   | "arrowRight"
   | "spark"
-  | "calendar";
+  | "calendar"
+  | "truck"
+  | "users"
+  | "grid"
+  | "clipboard"
+  | "coins"
+  | "receipt"
+  | "factory"
+  | "wrench"
+  | "briefcase"
+  | "megaphone"
+  | "headset"
+  | "clock"
+  | "target"
+  | "repeat"
+  | "pen"
+  | "globe"
+  | "share";
 
 const paths: Record<IconName, ReactNode> = {
   dashboard: (
@@ -162,6 +179,127 @@ const paths: Record<IconName, ReactNode> = {
     <>
       <rect x="3" y="4.5" width="18" height="17" rx="2" />
       <path d="M8 2.5v4M16 2.5v4M3 9.5h18" />
+    </>
+  ),
+  truck: (
+    <>
+      <path d="M2 5h11v11H2z" />
+      <path d="M13 8h4l4 4v4h-8" />
+      <circle cx="6.5" cy="18.5" r="1.8" />
+      <circle cx="17.5" cy="18.5" r="1.8" />
+    </>
+  ),
+  users: (
+    <>
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M3 20a6 6 0 0 1 12 0" />
+      <path d="M16 5.5a3 3 0 0 1 0 5.8" />
+      <path d="M17 14.5a5.5 5.5 0 0 1 4 5.5" />
+    </>
+  ),
+  grid: (
+    <>
+      <rect x="3" y="3" width="7" height="7" rx="1.5" />
+      <rect x="14" y="3" width="7" height="7" rx="1.5" />
+      <rect x="3" y="14" width="7" height="7" rx="1.5" />
+      <rect x="14" y="14" width="7" height="7" rx="1.5" />
+    </>
+  ),
+  clipboard: (
+    <>
+      <rect x="5" y="4" width="14" height="17" rx="2" />
+      <path d="M9 4a3 3 0 0 1 6 0" />
+      <path d="M9 10h6M9 14h6M9 18h4" />
+    </>
+  ),
+  coins: (
+    <>
+      <ellipse cx="9" cy="6" rx="6" ry="2.5" />
+      <path d="M3 6v5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V6" />
+      <path d="M3 11v5c0 1.4 2.7 2.5 6 2.5" />
+      <ellipse cx="16" cy="15" rx="5" ry="2.2" />
+      <path d="M11 15v4c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2v-4" />
+    </>
+  ),
+  receipt: (
+    <>
+      <path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" />
+      <path d="M9 8h6M9 12h6M9 16h4" />
+    </>
+  ),
+  factory: (
+    <>
+      <path d="M3 20V10l5 3V10l5 3V8l5 3v9z" />
+      <path d="M2 20h20" />
+    </>
+  ),
+  wrench: (
+    <path d="M14.5 6.5a3.5 3.5 0 0 0-4.6 4.4L3 17.8 6.2 21l6.9-6.9a3.5 3.5 0 0 0 4.4-4.6l-2.3 2.3-2.4-.5-.5-2.4z" />
+  ),
+  briefcase: (
+    <>
+      <rect x="3" y="7" width="18" height="13" rx="2" />
+      <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+      <path d="M3 12h18" />
+    </>
+  ),
+  megaphone: (
+    <>
+      <path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z" />
+      <path d="M15 8a5 5 0 0 1 0 8" />
+      <path d="M18 5a9 9 0 0 1 0 14" />
+    </>
+  ),
+  headset: (
+    <>
+      <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+      <rect x="3" y="13" width="4" height="6" rx="1.5" />
+      <rect x="17" y="13" width="4" height="6" rx="1.5" />
+      <path d="M20 19a4 4 0 0 1-4 3h-3" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  ),
+  target: (
+    <>
+      <circle cx="12" cy="12" r="8" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="12" cy="12" r="1" />
+    </>
+  ),
+  repeat: (
+    <>
+      <path d="M17 2l4 4-4 4" />
+      <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+      <path d="M7 22l-4-4 4-4" />
+      <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+    </>
+  ),
+  pen: (
+    <>
+      <path d="M12 19l7-7 3 3-7 7-3-3z" />
+      <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z" />
+      <path d="M2 2l7.6 7.6" />
+      <circle cx="11" cy="11" r="2" />
+    </>
+  ),
+  globe: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18" />
+      <path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z" />
+    </>
+  ),
+  share: (
+    <>
+      <circle cx="18" cy="5" r="3" />
+      <circle cx="6" cy="12" r="3" />
+      <circle cx="18" cy="19" r="3" />
+      <path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4" />
     </>
   ),
 };

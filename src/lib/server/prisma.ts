@@ -8,8 +8,8 @@ function urlAvecLimites(url: string | undefined): string | undefined {
   try {
     const u = new URL(url);
     if (!u.searchParams.has("connection_limit")) u.searchParams.set("connection_limit", "1");
-    if (!u.searchParams.has("pool_timeout")) u.searchParams.set("pool_timeout", "20");
-    if (!u.searchParams.has("connect_timeout")) u.searchParams.set("connect_timeout", "10");
+    if (!u.searchParams.has("pool_timeout")) u.searchParams.set("pool_timeout", "30");
+    if (!u.searchParams.has("connect_timeout")) u.searchParams.set("connect_timeout", "30");
     return u.toString();
   } catch {
     return url;

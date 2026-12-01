@@ -11,11 +11,15 @@ import {
 } from "react";
 import type {
   AppState,
+  BonCommande,
   Boutique,
   Client,
   Devis,
   Facture,
+  Fournisseur,
+  NouveauBonCommande,
   NouveauDevis,
+  NouveauFournisseur,
   NouvelleFacture,
   NouvelleVente,
   Operateur,
@@ -23,6 +27,7 @@ import type {
   Produit,
   Rappel,
   Role,
+  StatutBonCommande,
   StatutDevis,
   Utilisateur,
   Vente,
@@ -76,6 +81,15 @@ interface AppContextValue {
   envoyerRappel: (id: string) => Promise<void>;
   genererRappels: () => Promise<void>;
   deleteRappel: (id: string) => Promise<void>;
+  addFournisseur: (f: NouveauFournisseur) => Promise<Fournisseur | null>;
+  updateFournisseur: (
+    id: string,
+    patch: Partial<Pick<Fournisseur, "nom" | "contact" | "telephone" | "email" | "adresse" | "categorie" | "actif">>,
+  ) => Promise<void>;
+  deleteFournisseur: (id: string) => Promise<void>;
+  creerBonCommande: (b: NouveauBonCommande) => Promise<BonCommande | null>;
+  changerStatutBonCommande: (id: string, statut: StatutBonCommande) => Promise<void>;
+  deleteBonCommande: (id: string) => Promise<void>;
   updateParametres: (patch: Partial<Parametres>) => Promise<void>;
   addUtilisateur: (u: {
     nom: string;
@@ -401,6 +415,65 @@ export function Providers({ children }: { children: ReactNode }) {
     [tenter],
   );
 
+  const addFournisseur = useCallback(
+    async (f: NouveauFournisseur): Promise<Fournisseur | null> =>
+      tenter(async () =>
+        requete<Fournisseur>("/api/fournisseurs", { method: "POST", body: JSON.stringify(f) }),
+      ),
+    [tenter],
+  );
+
+  const updateFournisseur = useCallback(
+    async (
+      id: string,
+      patch: Partial<Pick<Fournisseur, "nom" | "contact" | "telephone" | "email" | "adresse" | "categorie" | "actif">>,
+    ) => {
+      await tenter(async () => {
+        await requete(`/api/fournisseurs/${id}`, { method: "PATCH", body: JSON.stringify(patch) });
+        return true;
+      });
+    },
+    [tenter],
+  );
+
+  const deleteFournisseur = useCallback(
+    async (id: string) => {
+      await tenter(async () => {
+        await requete(`/api/fournisseurs/${id}`, { method: "DELETE" });
+        return true;
+      });
+    },
+    [tenter],
+  );
+
+  const creerBonCommande = useCallback(
+    async (b: NouveauBonCommande): Promise<BonCommande | null> =>
+      tenter(async () =>
+        requete<BonCommande>("/api/achats", { method: "POST", body: JSON.stringify(b) }),
+      ),
+    [tenter],
+  );
+
+  const changerStatutBonCommande = useCallback(
+    async (id: string, statut: StatutBonCommande) => {
+      await tenter(async () => {
+        await requete(`/api/achats/${id}`, { method: "PATCH", body: JSON.stringify({ statut }) });
+        return true;
+      });
+    },
+    [tenter],
+  );
+
+  const deleteBonCommande = useCallback(
+    async (id: string) => {
+      await tenter(async () => {
+        await requete(`/api/achats/${id}`, { method: "DELETE" });
+        return true;
+      });
+    },
+    [tenter],
+  );
+
   const updateParametres = useCallback(
     async (patch: Partial<Parametres>) => {
       await tenter(async () => {
@@ -486,6 +559,12 @@ export function Providers({ children }: { children: ReactNode }) {
       envoyerRappel,
       genererRappels,
       deleteRappel,
+      addFournisseur,
+      updateFournisseur,
+      deleteFournisseur,
+      creerBonCommande,
+      changerStatutBonCommande,
+      deleteBonCommande,
       updateParametres,
       addUtilisateur,
       updateUtilisateur,
@@ -521,6 +600,12 @@ export function Providers({ children }: { children: ReactNode }) {
       envoyerRappel,
       genererRappels,
       deleteRappel,
+      addFournisseur,
+      updateFournisseur,
+      deleteFournisseur,
+      creerBonCommande,
+      changerStatutBonCommande,
+      deleteBonCommande,
       updateParametres,
       addUtilisateur,
       updateUtilisateur,

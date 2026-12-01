@@ -1,10 +1,13 @@
 import type {
+  BonCommande as PBonCommande,
+  BonCommandeLigne,
   Boutique as PBoutique,
   Client as PClient,
   Devis as PDevis,
   DevisLigne,
   Facture as PFacture,
   FactureLigne,
+  Fournisseur as PFournisseur,
   Paiement as PPaiement,
   Parametres as PParametres,
   Produit as PProduit,
@@ -14,10 +17,12 @@ import type {
   VenteLigne,
 } from "@prisma/client";
 import type {
+  BonCommande,
   Boutique,
   Client,
   Devis,
   Facture,
+  Fournisseur,
   Paiement,
   Parametres,
   Produit,
@@ -29,6 +34,10 @@ import type {
 export type VenteAvecLignes = PVente & { lignes: VenteLigne[] };
 export type FactureAvecLignes = PFacture & { lignes: FactureLigne[] };
 export type DevisAvecLignes = PDevis & { lignes: DevisLigne[] };
+export type BonCommandeAvecLignes = PBonCommande & {
+  lignes: BonCommandeLigne[];
+  fournisseur: PFournisseur;
+};
 
 export function mapBoutique(b: PBoutique, gerantNom?: string): Boutique {
   return {
@@ -117,6 +126,44 @@ export function mapDevis(d: DevisAvecLignes): Devis {
     total: d.total,
     statut: d.statut as Devis["statut"],
     lignes: d.lignes.map((l) => ({
+      produitId: l.produitId ?? "",
+      nom: l.nom,
+      prixUnitaire: l.prixUnitaire,
+      quantite: l.quantite,
+    })),
+  };
+}
+
+export function mapFournisseur(f: PFournisseur): Fournisseur {
+  return {
+    id: f.id,
+    nom: f.nom,
+    contact: f.contact ?? undefined,
+    telephone: f.telephone ?? undefined,
+    email: f.email ?? undefined,
+    adresse: f.adresse ?? undefined,
+    categorie: f.categorie,
+    actif: f.actif,
+    createdAt: f.createdAt.toISOString(),
+  };
+}
+
+export function mapBonCommande(b: BonCommandeAvecLignes): BonCommande {
+  return {
+    id: b.id,
+    numero: b.numero,
+    boutiqueId: b.boutiqueId,
+    fournisseurId: b.fournisseurId,
+    fournisseurNom: b.fournisseur.nom,
+    date: b.date.toISOString(),
+    dateLivraison: b.dateLivraison?.toISOString(),
+    statut: b.statut as BonCommande["statut"],
+    sousTotal: b.sousTotal,
+    tva: b.tva,
+    total: b.total,
+    note: b.note ?? undefined,
+    recuLe: b.recuLe?.toISOString(),
+    lignes: b.lignes.map((l) => ({
       produitId: l.produitId ?? "",
       nom: l.nom,
       prixUnitaire: l.prixUnitaire,

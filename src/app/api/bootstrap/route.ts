@@ -28,6 +28,8 @@ export async function GET() {
         devis: [],
         rappels: [],
         paiements: [],
+        fournisseurs: [],
+        bonsCommande: [],
         utilisateur,
       });
     }

@@ -23,6 +23,7 @@ model Boutique {
   factures  Facture[]
   devis     Devis[]
   clients   Client[]
+  bonsCommande BonCommande[]
 
   @@index([gerantId])
 }
@@ -77,8 +78,57 @@ model Produit {
   ventesLignes  VenteLigne[]
   factureLignes FactureLigne[]
   devisLignes   DevisLigne[]
+  bonsCommandeLignes BonCommandeLigne[]
 
   @@index([boutiqueId])
+}
+
+model Fournisseur {
+  id           String        @id @default(cuid())
+  nom          String
+  contact      String?
+  telephone    String?
+  email        String?
+  adresse      String?
+  categorie    String        @default("Divers")
+  actif        Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  bonsCommande BonCommande[]
+
+  @@index([nom])
+}
+
+model BonCommande {
+  id            String         @id @default(cuid())
+  numero        String         @unique
+  boutiqueId    String
+  boutique      Boutique       @relation(fields: [boutiqueId], references: [id], onDelete: Cascade)
+  fournisseurId String
+  fournisseur   Fournisseur    @relation(fields: [fournisseurId], references: [id], onDelete: Restrict)
+  date          DateTime       @default(now())
+  dateLivraison DateTime?
+  statut        String         @default("brouillon")
+  sousTotal     Int
+  tva           Int
+  total         Int
+  note          String?
+  recuLe        DateTime?
+  lignes        BonCommandeLigne[]
+
+  @@index([boutiqueId])
+  @@index([fournisseurId])
+  @@index([date])
+}
+
+model BonCommandeLigne {
+  id            String     @id @default(cuid())
+  bonCommandeId String
+  bonCommande   BonCommande @relation(fields: [bonCommandeId], references: [id], onDelete: Cascade)
+  produitId     String?
+  produit       Produit?   @relation(fields: [produitId], references: [id], onDelete: SetNull)
+  nom           String
+  prixUnitaire  Int
+  quantite      Int
 }
 
 model Vente {
@@ -209,6 +259,23 @@ model Paiement {
   factureId String?
   facture   Facture? @relation(fields: [factureId], references: [id], onDelete: SetNull)
 
+  @@index([date])
+}
+
+model ModuleRecord {
+  id         String   @id @default(cuid())
+  module     String
+  boutiqueId String?
+  titre      String
+  statut     String   @default("actif")
+  montant    Int?
+  date       DateTime @default(now())
+  donnees    Json     @default("{}")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([module])
+  @@index([boutiqueId])
   @@index([date])
 }
 

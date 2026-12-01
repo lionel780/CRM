@@ -6,40 +6,12 @@ import { useMemo, useState, type ReactNode } from "react";
 import { useApp } from "@/lib/store";
 import { formatDate } from "@/lib/format";
 import type { Role } from "@/lib/types";
-import { Icon, type IconName } from "./icons";
+import { MODULES_DISPONIBLES, modulesParDomaine } from "@/lib/modules";
+import { Icon } from "./icons";
 
-const TOUS: Role[] = ["super_admin", "gerant", "vendeur"];
-const GESTION: Role[] = ["super_admin", "gerant"];
-
-const NAV: { href: string; label: string; icon: IconName; roles: Role[] }[] = [
-  { href: "/", label: "Tableau de bord", icon: "dashboard", roles: GESTION },
-  { href: "/ventes", label: "Caisse / Ventes", icon: "cart", roles: TOUS },
-  { href: "/stock", label: "Stock", icon: "box", roles: TOUS },
-  { href: "/factures", label: "Factures", icon: "file", roles: GESTION },
-  { href: "/devis", label: "Devis", icon: "file", roles: GESTION },
-  { href: "/clients", label: "Clients", icon: "user", roles: GESTION },
-  { href: "/rappels", label: "Rappels", icon: "bell", roles: GESTION },
-  { href: "/paiements", label: "Paiements", icon: "wallet", roles: GESTION },
-  { href: "/rapports", label: "Rapports", icon: "trendUp", roles: GESTION },
-  { href: "/boutiques", label: "Boutiques", icon: "store", roles: GESTION },
-  { href: "/utilisateurs", label: "Utilisateurs", icon: "user", roles: GESTION },
-  { href: "/parametres", label: "Paramètres", icon: "settings", roles: ["super_admin"] },
-];
-
-const TITRES: Record<string, string> = {
-  "/": "Tableau de bord",
-  "/ventes": "Caisse / Ventes",
-  "/stock": "Gestion du stock",
-  "/factures": "Factures",
-  "/devis": "Devis",
-  "/clients": "Clients & dettes",
-  "/rappels": "Rappels WhatsApp",
-  "/paiements": "Paiements Mobile Money",
-  "/rapports": "Rapports & analyses",
-  "/boutiques": "Mes boutiques",
-  "/utilisateurs": "Utilisateurs & accès",
-  "/parametres": "Paramètres",
-};
+function titrePour(pathname: string): string {
+  return MODULES_DISPONIBLES.find((m) => m.href === pathname)?.nom ?? "Boutika";
+}
 
 function libelleRole(role: Role): string {
   if (role === "super_admin") return "Super administrateur";
@@ -76,7 +48,10 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const { state, deconnexion } = useApp();
   const role = state.utilisateur?.role ?? "gerant";
-  const nav = NAV.filter((item) => item.roles.includes(role));
+  const groupes = useMemo(
+    () => modulesParDomaine(MODULES_DISPONIBLES.filter((m) => m.roles.includes(role))),
+    [role],
+  );
 
   const alertesStock = useMemo(
     () => state.produits.filter((p) => p.stock <= p.seuil).length,
@@ -99,35 +74,42 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         </div>
       </div>
 
-      <nav className="mt-2 flex-1 space-y-1 overflow-y-auto px-3">
-        {nav.map((item) => {
-          const active = pathname === item.href;
-          const badge =
-            item.href === "/stock" ? alertesStock : item.href === "/factures" ? facturesRetard : 0;
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={onNavigate}
-              className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
-                active
-                  ? "bg-emerald-500/15 text-white"
-                  : "text-neutral-400 hover:bg-white/5 hover:text-neutral-100"
-              }`}
-            >
-              <Icon
-                name={item.icon}
-                className={`h-[18px] w-[18px] ${active ? "text-emerald-400" : "text-neutral-500 group-hover:text-neutral-300"}`}
-              />
-              <span className="flex-1">{item.label}</span>
-              {badge > 0 ? (
-                <span className="rounded-full bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
-                  {badge}
-                </span>
-              ) : null}
-            </Link>
-          );
-        })}
+      <nav className="mt-2 flex-1 space-y-4 overflow-y-auto px-3 pb-2">
+        {groupes.map((groupe) => (
+          <div key={groupe.domaine} className="space-y-1">
+            <p className="px-3 text-[10px] font-bold uppercase tracking-widest text-neutral-500/80">
+              {groupe.domaine}
+            </p>
+            {groupe.modules.map((item) => {
+              const active = pathname === item.href;
+              const badge =
+                item.href === "/stock" ? alertesStock : item.href === "/factures" ? facturesRetard : 0;
+              return (
+                <Link
+                  key={item.cle}
+                  href={item.href ?? "/modules"}
+                  onClick={onNavigate}
+                  className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
+                    active
+                      ? "bg-emerald-500/15 text-white"
+                      : "text-neutral-400 hover:bg-white/5 hover:text-neutral-100"
+                  }`}
+                >
+                  <Icon
+                    name={item.icon}
+                    className={`h-[18px] w-[18px] ${active ? "text-emerald-400" : "text-neutral-500 group-hover:text-neutral-300"}`}
+                  />
+                  <span className="flex-1">{item.nom}</span>
+                  {badge > 0 ? (
+                    <span className="rounded-full bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                      {badge}
+                    </span>
+                  ) : null}
+                </Link>
+              );
+            })}
+          </div>
+        ))}
       </nav>
 
       <div className="space-y-2 p-3">
@@ -183,7 +165,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const { state } = useApp();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const titre = TITRES[pathname] ?? "Boutika";
+  const titre = titrePour(pathname);
   const boutiqueLabel =
     state.boutiqueActiveId === "all"
       ? `${state.boutiques.filter((b) => b.actif).length} boutiques`

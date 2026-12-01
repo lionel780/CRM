@@ -9,6 +9,8 @@ export const seedState: AppState = {
   clients: [],
   rappels: [],
   paiements: [],
+  fournisseurs: [],
+  bonsCommande: [],
   parametres: {
     entreprise: "Mon entreprise",
     ville: "Douala",
