@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Icon } from "@/components/icons";
+import { Brand } from "@/components/Logo";
 import { Button, inputClass, labelClass } from "@/components/ui";
 
 const formVide = {
@@ -55,17 +55,7 @@ export default function InscriptionPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#0d1713] px-4 py-10">
       <div className="w-full max-w-lg">
-        <div className="mb-6 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500 text-white shadow-lg shadow-emerald-500/20">
-            <Icon name="spark" className="h-6 w-6" />
-          </div>
-          <div className="leading-tight">
-            <p className="text-xl font-extrabold tracking-tight text-white">Boutika</p>
-            <p className="text-[11px] font-medium uppercase tracking-widest text-emerald-400/80">
-              Gestion PME CEMAC
-            </p>
-          </div>
-        </div>
+        <Brand size="lg" className="mb-6" />
 
         <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 shadow-2xl">
           <h1 className="text-lg font-bold text-white">Inscrire ma boutique</h1>

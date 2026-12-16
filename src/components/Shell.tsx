@@ -8,6 +8,7 @@ import { formatDate } from "@/lib/format";
 import type { Role } from "@/lib/types";
 import { MODULES_DISPONIBLES, modulesParDomaine } from "@/lib/modules";
 import { Icon } from "./icons";
+import { Brand } from "./Logo";
 
 function titrePour(pathname: string): string {
   return MODULES_DISPONIBLES.find((m) => m.href === pathname)?.nom ?? "Boutika";
@@ -64,15 +65,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center gap-2.5 px-5 py-5">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500 text-white shadow-lg shadow-emerald-500/20">
-          <Icon name="spark" className="h-5 w-5" />
-        </div>
-        <div className="leading-tight">
-          <p className="text-[15px] font-extrabold tracking-tight text-white">Boutika</p>
-          <p className="text-[10px] font-medium uppercase tracking-widest text-emerald-400/80">Gestion PME CEMAC</p>
-        </div>
-      </div>
+      <Brand className="px-5 py-5" />
 
       <nav className="mt-2 flex-1 space-y-4 overflow-y-auto px-3 pb-2">
         {groupes.map((groupe) => (

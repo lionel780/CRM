@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 220" fill="none">
+  <defs>
+    <linearGradient id="boutikaBg" x1="48" y1="24" x2="464" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#059669"/>
+      <stop offset="0.52" stop-color="#10B981"/>
+      <stop offset="1" stop-color="#047857"/>
+    </linearGradient>
+    <radialGradient id="boutikaGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(132 84) rotate(46) scale(320 280)">
+      <stop stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="0.62" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="boutikaBar" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ECFDF5"/>
+      <stop offset="1" stop-color="#A7F3D0"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(26 26) scale(0.328)">
+    <rect width="512" height="512" rx="116" fill="url(#boutikaBg)"/>
+    <rect width="512" height="512" rx="116" fill="url(#boutikaGlow)"/>
+    <rect x="1.5" y="1.5" width="509" height="509" rx="114.5" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="3"/>
+    <path
+      fill="#FFFFFF"
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+      d="M120 154C120 140 131 130 145 130H236C292 130 330 156 330 200C330 228 314 248 288 258C322 267 344 293 344 332C344 380 302 404 240 404H145C131 404 120 394 120 380V154ZM180 178V244H230C256 244 272 232 272 210C272 188 256 178 230 178H180ZM180 294V378H234C264 378 284 364 284 336C284 308 264 294 234 294H180Z"
+    />
+    <rect x="372" y="336" width="28" height="68" rx="14" fill="url(#boutikaBar)" fill-opacity="0.58"/>
+    <rect x="414" y="282" width="28" height="122" rx="14" fill="url(#boutikaBar)" fill-opacity="0.80"/>
+    <rect x="456" y="224" width="28" height="180" rx="14" fill="url(#boutikaBar)"/>
+  </g>
+
+  <text x="208" y="122" fill="#0D1713" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="96" font-weight="800" letter-spacing="-3">Boutika</text>
+  <text x="212" y="164" fill="#059669" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="5.5">GESTION PME CEMAC</text>
+</svg>

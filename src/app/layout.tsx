@@ -7,6 +7,10 @@ export const metadata: Metadata = {
   title: "Boutika — Gestion PME CEMAC",
   description:
     "Gestion simple des boutiques, stock en temps réel, facturation et paiements Mobile Money pour les PME de la CEMAC.",
+  icons: {
+    icon: "/logo-mark.svg",
+    apple: "/icons/apple-icon.png",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
