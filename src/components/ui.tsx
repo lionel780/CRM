@@ -10,7 +10,7 @@ export const labelClass = "mb-1.5 block text-xs font-semibold uppercase tracking
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`rounded-2xl border border-neutral-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,20,0.04)] ${className}`}>
+    <div className={`rounded-3xl border border-neutral-200/70 bg-white shadow-[0_1px_3px_rgba(16,24,20,0.05)] ${className}`}>
       {children}
     </div>
   );
@@ -89,14 +89,14 @@ export function StatCard({
     rose: "bg-rose-50 text-rose-600",
   };
   return (
-    <Card className="p-4 sm:p-5">
+    <Card className="p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="truncate text-xs font-medium text-neutral-500">{label}</p>
-          <p className="mt-2 text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl">{value}</p>
-          {sub ? <p className="mt-1 truncate text-xs text-neutral-500">{sub}</p> : null}
+          <p className="truncate text-[13px] font-medium text-neutral-500">{label}</p>
+          <p className="mt-2.5 text-2xl font-bold tracking-tight text-neutral-900 sm:text-[28px]">{value}</p>
+          {sub ? <p className="mt-1.5 truncate text-xs text-neutral-500">{sub}</p> : null}
         </div>
-        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${tones[tone]}`}>
+        <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${tones[tone]}`}>
           <Icon name={icon} className="h-5 w-5" />
         </span>
       </div>
@@ -120,10 +120,10 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="mb-5 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl">{title}</h1>
-        {subtitle ? <p className="mt-1 text-sm text-neutral-500">{subtitle}</p> : null}
+        <h1 className="text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl">{title}</h1>
+        {subtitle ? <p className="mt-1.5 text-sm text-neutral-500">{subtitle}</p> : null}
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
     </div>

@@ -393,6 +393,36 @@ export const MODULES: ModuleDef[] = MODULES_BASE.map((m) => {
 
 export const MODULES_DISPONIBLES = MODULES.filter((m) => m.statut === "disponible");
 
+export interface NavItem {
+  cle: string;
+  nom: string;
+  nomCourt?: string;
+  href: string;
+  icon: IconName;
+  roles: Role[];
+}
+
+export const NAV_PRINCIPALE: NavItem[] = [
+  { cle: "dashboard", nom: "Tableau de bord", nomCourt: "Accueil", href: "/", icon: "dashboard", roles: GESTION },
+  { cle: "ventes", nom: "Caisse / Ventes", nomCourt: "Ventes", href: "/ventes", icon: "cart", roles: TOUS },
+  { cle: "stock", nom: "Stock", nomCourt: "Stock", href: "/stock", icon: "box", roles: TOUS },
+  { cle: "clients", nom: "Clients", nomCourt: "Clients", href: "/clients", icon: "user", roles: GESTION },
+  { cle: "factures", nom: "Factures", nomCourt: "Factures", href: "/factures", icon: "file", roles: GESTION },
+];
+
+export const NAV_PLUS: NavItem[] = [
+  { cle: "rapports", nom: "Rapports", href: "/rapports", icon: "trendUp", roles: GESTION },
+  { cle: "devis", nom: "Devis", href: "/devis", icon: "clipboard", roles: GESTION },
+  { cle: "paiements", nom: "Paiements", href: "/paiements", icon: "wallet", roles: GESTION },
+  { cle: "achats", nom: "Achats", href: "/achats", icon: "truck", roles: GESTION },
+  { cle: "fournisseurs", nom: "Fournisseurs", href: "/fournisseurs", icon: "users", roles: GESTION },
+  { cle: "rappels", nom: "Rappels", href: "/rappels", icon: "bell", roles: GESTION },
+  { cle: "boutiques", nom: "Boutiques", href: "/boutiques", icon: "store", roles: GESTION },
+  { cle: "utilisateurs", nom: "Utilisateurs", href: "/utilisateurs", icon: "user", roles: GESTION },
+  { cle: "parametres", nom: "Paramètres", href: "/parametres", icon: "settings", roles: ADMIN },
+  { cle: "modules", nom: "Toutes les applications", href: "/modules", icon: "grid", roles: TOUS },
+];
+
 export function modulesParDomaine(modules: ModuleDef[]): { domaine: DomaineModule; modules: ModuleDef[] }[] {
   return DOMAINES.map((domaine) => ({
     domaine,
