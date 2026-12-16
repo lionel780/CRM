@@ -26,6 +26,8 @@ function accueil(role: string): string {
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (pathname.startsWith("/downloads/")) return NextResponse.next();
+
   const session = await verifySession(request.cookies.get(SESSION_COOKIE)?.value);
 
   if (pathname === "/login" || pathname === "/inscription") {

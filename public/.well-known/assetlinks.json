@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "cm.boutika.app",
+      "sha256_cert_fingerprints": [
+        "48:C6:20:0E:B3:67:45:CE:8F:9C:D7:FA:AA:9C:7C:6E:88:B9:37:B2:5C:86:D7:D3:E3:64:B9:68:1D:68:5D:8F"
+      ]
+    }
+  }
+]

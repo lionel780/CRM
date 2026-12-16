@@ -90,6 +90,14 @@ export default function LoginPage() {
               Inscrire ma boutique
             </a>
           </p>
+
+          <a
+            href="/downloads/boutika.apk"
+            download
+            className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
+          >
+            <Icon name="download" className="h-4 w-4" /> Télécharger l&apos;application Android (APK)
+          </a>
         </div>
       </div>
     </div>

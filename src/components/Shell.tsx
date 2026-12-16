@@ -136,6 +136,14 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           </div>
         ) : null}
 
+        <a
+          href="/downloads/boutika.apk"
+          download
+          className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-[11px] font-semibold text-emerald-400 transition hover:bg-white/10 hover:text-emerald-300"
+        >
+          <Icon name="download" className="h-3.5 w-3.5" /> Télécharger l&apos;APK Android
+        </a>
+
         <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3">
           <div className="flex items-center gap-2.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500 text-[11px] font-bold text-white">
